@@ -196,7 +196,6 @@ was not developed under, funded by or paid for under any contract.
 
 - LNB Federal Corporation: https://www.lnbfederal.com
 - Project page: https://www.lnbfederal.com/open-source/ghidra-mil-std-1750a/
-- Open source contributions of LNB Federal Corporation: https://www.lnbfederal.com/open-source/
 - Releases: https://github.com/LNBFEDERAL/ghidra-mil-std-1750a/releases
 - Ghidra pull request: https://github.com/NationalSecurityAgency/ghidra/pull/10241
 - Ghidra proposal discussion: https://github.com/NationalSecurityAgency/ghidra/discussions/10102
