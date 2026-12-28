@@ -7,9 +7,10 @@
 This repository contains a processor module (Ghidra extension) for the MIL-STD-1750A instruction set architecture,
 developed by LNB Federal Corporation and released under the Apache License 2.0. The module enables the disassembly,
 decompilation and emulation of MIL-STD-1750A software in Ghidra, including software that uses expanded memory
-addressing. It is written from the public copy of the standard, MIL-STD-1750A (USAF), dated 2 July 1980, with
-Notice 1, dated 21 May 1982. The same module is submitted for inclusion in Ghidra as NationalSecurityAgency/ghidra
-pull request #10241.
+addressing. It is written from the standard, MIL-STD-1750A (USAF), dated 2 July 1980, with Notice 1, dated 21 May
+1982. The MIL-STD-1750A Instruction Set Handbook of LNB Federal Corporation, in `data/manuals`, describes the
+architecture, every instruction and the use of this module. The same module is submitted for inclusion in Ghidra as
+NationalSecurityAgency/ghidra pull request #10241.
 
 ## 2. About Ghidra
 
@@ -89,17 +90,17 @@ service, without depending on a vendor.
 
 - Every instruction format and addressing mode of the base instruction set: integer, logical, shift, bit, branch,
   stack, byte and input/output instructions.
-- 32-bit and 48-bit floating point, emulated according to the register transfer descriptions of section 5 of the
-  standard.
-- XIO commands defined by the standard are displayed by name. The mandatory commands that act on the interrupt mask,
-  status word, pending interrupt and fault registers are modeled.
+- 32-bit and 48-bit floating point operations, shown by name in the decompiler.
+- XIO commands defined by the standard are displayed by name; DSUR, LMP, RMP, PO and PI appear as
+  numbers. The mandatory commands that act on the interrupt mask, status word, pending interrupt and fault registers
+  are modeled.
 - Two languages: `MIL-STD-1750A:BE:16:default` (64K-word logical memory) and `MIL-STD-1750A:BE:24:expanded` (20-bit
   physical memory and page registers).
 - Labels for the reset entry point and for the interrupt linkage and service pointers (table VIII of the standard).
 - An analyzer, "MIL-STD-1750A Interrupt Vectors", that follows the vector table and creates functions at the
   interrupt handlers and the sixteen BEX entry points. The analyzer does not act on a table whose new status words
   set the reserved bits 4 through 7.
-- A manual index: each instruction opens the corresponding page of the standard.
+- A manual index: each instruction opens its page in the MIL-STD-1750A Instruction Set Handbook.
 
 ## 7. Memory Model of the Expanded Language
 
@@ -118,8 +119,10 @@ write protect bits are not checked.
    archive is valid only for the Ghidra version for which it was built.
 2. In Ghidra, select File > Install Extensions, add the archive and restart Ghidra.
 3. Import a binary and select the language MIL-STD-1750A.
-4. For the manual index, place the standard at `data/manuals/mil-std-1750a.pdf` in the installed extension. The
-   standard is not distributed with this repository; a public copy is listed in section 16.
+4. The manual index opens the MIL-STD-1750A Instruction Set Handbook. An extension built from this repository contains
+   the handbook and its index. For the archive of release 1.0, copy the two files `1750a.idx` and
+   `MIL-STD-1750A-Instruction-Set-Handbook.pdf` from `data/manuals` of this repository to `data/manuals` of the
+   installed extension.
 
 To build from source, run `gradle -PGHIDRA_INSTALL_DIR=<path to Ghidra>` in the repository root. The archive is
 written to `dist/`.
@@ -159,6 +162,8 @@ The module was verified on Ghidra 12.2 as follows:
   word, whereas the processor wraps the instruction counter to logical address 0000 and maps it through the page
   registers.
 - The access lock and key and the execute and write protect bits of the page registers are not enforced.
+- Floating point operations, BEX, BPT, VIO and BIF are named, but their calculation or effect is not modeled. The
+  Ghidra emulator stops at them unless an operation is supplied.
 - Optional XIO commands, other than the page register commands of the expanded language, are displayed by name but
   have no modeled effect.
 
@@ -185,7 +190,9 @@ Version 2.0.
 ## 14. License
 
 Licensed under the Apache License, Version 2.0 (the "License"); the software may not be used except in compliance
-with the License. A copy of the License is provided in the `LICENSE` file of this repository.
+with the License. A copy of the License is provided in the `LICENSE` file of this repository. The License does not
+cover the MIL-STD-1750A Instruction Set Handbook, which is the property of LNB Federal Corporation; its Notices page
+states its terms.
 
 ## 15. Contribution
 
@@ -200,5 +207,5 @@ was not developed under, funded by or paid for under any contract.
 - Ghidra pull request: https://github.com/NationalSecurityAgency/ghidra/pull/10241
 - Ghidra proposal discussion: https://github.com/NationalSecurityAgency/ghidra/discussions/10102
 - Ghidra: https://github.com/NationalSecurityAgency/ghidra
-- MIL-STD-1750A, public copy: https://www.mssl.ucl.ac.uk/swift/docs/mil-std-1750a.pdf
+- MIL-STD-1750A Instruction Set Handbook: https://www.lnbfederal.com/open-source/documents/MIL-STD-1750A-Instruction-Set-Handbook.pdf
 - Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
